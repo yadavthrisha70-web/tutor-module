@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Tutor sign up{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-8 col-lg-5">
+  <h1 class="h3 mb-3">Create your tutor account</h1>
+  <form method="post" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="mb-3"><label class="form-label" for="name">Full name</label><input class="form-control" id="name" name="name" value="{{ form.get('name','') }}" autocomplete="name" required></div>
+    <div class="mb-3"><label class="form-label" for="email">Email</label><input class="form-control" id="email" name="email" type="email" value="{{ form.get('email','') }}" autocomplete="email" required></div>
+    <div class="mb-3"><label class="form-label" for="phone">Phone</label><input class="form-control" id="phone" name="phone" type="tel" value="{{ form.get('phone','') }}" autocomplete="tel" required></div>
+    <div class="mb-3"><label class="form-label" for="password">Password</label><input class="form-control" id="password" name="password" type="password" autocomplete="new-password" required><div class="form-text">At least 8 characters, with a letter and a number.</div></div>
+    <div class="mb-3"><label class="form-label" for="confirm">Confirm password</label><input class="form-control" id="confirm" name="confirm" type="password" autocomplete="new-password" required></div>
+    <button class="btn btn-tv">Create account</button>
+  </form>
+  <p class="mt-3 small">Already registered? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+</div></div>
+{% endblock %}

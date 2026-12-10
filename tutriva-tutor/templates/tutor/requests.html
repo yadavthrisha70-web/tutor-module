@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Booking Requests{% endblock %}
+{% block content %}
+<h1 class="h3">Booking Requests</h1>
+<p class="text-secondary">Accept or reject sessions students want with you.</p>
+<ul class="nav nav-pills mb-3" id="tabs">
+  <li class="nav-item"><button class="nav-link active" data-status="pending">Pending <span class="badge text-bg-light" data-count="pending">0</span></button></li>
+  <li class="nav-item"><button class="nav-link" data-status="accepted">Accepted <span class="badge text-bg-light" data-count="accepted">0</span></button></li>
+  <li class="nav-item"><button class="nav-link" data-status="rejected">Rejected <span class="badge text-bg-light" data-count="rejected">0</span></button></li>
+</ul>
+<div id="list"></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/requests.js') }}"></script>{% endblock %}

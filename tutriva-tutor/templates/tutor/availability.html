@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}My Availability{% endblock %}
+{% block content %}
+<h1 class="h3">My Availability</h1>
+<p class="text-secondary">Add the dates and times students can book you.</p>
+
+<div class="card tv-card mb-3"><div class="card-body">
+  <h2 class="h5">Add a time slot</h2>
+  <div class="row g-2 align-items-end">
+    <div class="col-sm-3"><label class="form-label" for="date">Date</label><input class="form-control" id="date" type="date"></div>
+    <div class="col-sm-2"><label class="form-label" for="start">Start</label><input class="form-control" id="start" type="time"></div>
+    <div class="col-sm-2"><label class="form-label" for="end">End</label><input class="form-control" id="end" type="time"></div>
+    <div class="col-sm-3"><label class="form-label" for="repeat">Repeat weekly</label>
+      <select class="form-select" id="repeat"><option value="0">Just this date</option><option value="1">For 2 weeks</option><option value="3">For 4 weeks</option><option value="7">For 8 weeks</option></select></div>
+    <div class="col-sm-2"><button class="btn btn-tv w-100" id="add">Add slot</button></div>
+  </div>
+  <div class="text-danger small mt-2" id="err" role="alert"></div>
+</div></div>
+
+<ul class="nav nav-pills mb-3" id="tabs">
+  <li class="nav-item"><button class="nav-link active" data-scope="upcoming">Upcoming</button></li>
+  <li class="nav-item"><button class="nav-link" data-scope="past">Past</button></li>
+</ul>
+<div class="card tv-card"><ul class="list-group list-group-flush" id="list"></ul></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/availability.js') }}"></script>{% endblock %}

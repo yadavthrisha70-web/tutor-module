@@ -1,0 +1,12 @@
+:root{--board:#1d3b34;--chalk:#f2c14e}
+body{background:#f7f8f5}
+.tv-nav{background:var(--board)}
+.tv-nav .nav-link.active{color:var(--chalk)!important;font-weight:600}
+.btn-tv{background:var(--board);color:#fff;border-color:var(--board)}
+.btn-tv:hover{background:#27493f;color:#fff}
+.tv-card{border-color:#dde3df;border-radius:10px}
+#map{height:340px;border-radius:8px;border:1px solid #dde3df}
+.nav-pills .nav-link{color:var(--board)}
+.nav-pills .nav-link.active{background:var(--board);color:#fff}
+.chip{display:inline-flex;align-items:center;gap:.5rem;background:#eaf1ed;border:1px solid #dde3df;border-radius:99px;padding:.2rem .4rem .2rem .8rem}
+.chip button{border:0;background:none;color:#b83b3b;font-size:1.1rem;line-height:1}

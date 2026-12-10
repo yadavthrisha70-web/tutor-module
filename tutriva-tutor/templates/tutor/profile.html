@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}My Profile{% endblock %}
+{% block head %}<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">{% endblock %}
+{% block content %}
+<h1 class="h3">My Profile</h1>
+<p class="text-secondary">Students see this when they search for a tutor.</p>
+
+<div class="card tv-card mb-3"><div class="card-body">
+  <h2 class="h5">About you</h2>
+  <div class="mb-3"><label class="form-label" for="bio">Short bio</label><textarea class="form-control" id="bio" rows="3" maxlength="1000"></textarea></div>
+  <div class="row g-3">
+    <div class="col-sm-4"><label class="form-label" for="experience_years">Years of experience</label><input class="form-control" id="experience_years" type="number" min="0" max="60"><div class="text-danger small" id="err-experience_years"></div></div>
+    <div class="col-sm-4"><label class="form-label" for="hourly_fee">Hourly fee (USD)</label><input class="form-control" id="hourly_fee" type="number" min="1" step="0.5"><div class="text-danger small" id="err-hourly_fee"></div></div>
+  </div>
+</div></div>
+
+<div class="card tv-card mb-3"><div class="card-body">
+  <h2 class="h5">Subjects</h2>
+  <div class="row g-2 align-items-end">
+    <div class="col-sm-5"><label class="form-label" for="sub">Subject</label><input class="form-control" id="sub" placeholder="e.g. Mathematics"></div>
+    <div class="col-sm-4"><label class="form-label" for="lvl">Level</label>
+      <select class="form-select" id="lvl"><option>Primary</option><option>Secondary</option><option>High school</option><option>Undergraduate</option><option>Postgraduate</option></select></div>
+    <div class="col-sm-3"><button type="button" class="btn btn-outline-dark w-100" id="addSub">Add subject</button></div>
+  </div>
+  <div class="text-danger small" id="err-subjects"></div>
+  <div class="d-flex flex-wrap gap-2 mt-3" id="subjects"></div>
+</div></div>
+
+<div class="card tv-card mb-3"><div class="card-body">
+  <h2 class="h5">Qualifications</h2>
+  <div class="row g-2 align-items-end">
+    <div class="col-sm-4"><label class="form-label" for="deg">Degree or certificate</label><input class="form-control" id="deg"></div>
+    <div class="col-sm-4"><label class="form-label" for="inst">Institution</label><input class="form-control" id="inst"></div>
+    <div class="col-sm-2"><label class="form-label" for="yr">Year</label><input class="form-control" id="yr" type="number" min="1950"></div>
+    <div class="col-sm-2"><button type="button" class="btn btn-outline-dark w-100" id="addQ">Add</button></div>
+  </div>
+  <div class="text-danger small" id="err-qualifications"></div>
+  <ul class="list-group list-group-flush mt-3" id="quals"></ul>
+</div></div>
+
+<div class="card tv-card mb-3"><div class="card-body">
+  <h2 class="h5" id="modeLbl">Teaching mode</h2>
+  <div class="btn-group" role="group" aria-labelledby="modeLbl">
+    <input type="radio" class="btn-check" name="mode" id="m-online" value="online" checked><label class="btn btn-outline-dark" for="m-online">Online</label>
+    <input type="radio" class="btn-check" name="mode" id="m-offline" value="offline"><label class="btn btn-outline-dark" for="m-offline">In person</label>
+    <input type="radio" class="btn-check" name="mode" id="m-both" value="both"><label class="btn btn-outline-dark" for="m-both">Both</label>
+  </div>
+</div></div>
+
+<div class="card tv-card mb-3" id="areaCard" hidden><div class="card-body">
+  <h2 class="h5">Teaching area</h2>
+  <p class="text-secondary small mb-2">Search a place or click the map to drop your pin, then set how far you will travel. Students nearby will find you.</p>
+  <div class="row g-2 mb-2">
+    <div class="col-md-5"><input class="form-control" id="area_name" placeholder="Area name, e.g. Colombo 07" maxlength="150" aria-label="Area name"></div>
+    <div class="col-md-4"><input class="form-control" id="placeSearch" placeholder="Search a place" aria-label="Search a place"></div>
+    <div class="col-md-3 d-flex gap-2"><button type="button" class="btn btn-outline-dark flex-fill" id="searchBtn">Search</button><button type="button" class="btn btn-outline-dark flex-fill" id="locBtn">Use mine</button></div>
+  </div>
+  <div id="map" class="mb-2"></div>
+  <div class="row g-2 align-items-center">
+    <div class="col-sm-4"><label class="form-label mb-0" for="radius_km">Travel radius (km)</label><input class="form-control" id="radius_km" type="number" min="1" max="100" value="5"></div>
+    <input type="hidden" id="latitude"><input type="hidden" id="longitude">
+  </div>
+  <div class="text-danger small" id="err-area"></div><div class="text-danger small" id="err-radius_km"></div>
+</div></div>
+
+<button class="btn btn-tv btn-lg" id="save">Save profile</button>
+{% endblock %}
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+{% endblock %}
